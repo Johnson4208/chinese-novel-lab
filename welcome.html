@@ -1,0 +1,13 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chinese Novel Lab · Tài khoản</title></head><body>
+<script type="module" crossorigin src="/chinese-novel-lab/assets/index-BKMfqSdY.js"></script>
+<link rel="stylesheet" crossorigin href="/chinese-novel-lab/assets/index-MApUfJS9.css">
+<div id="root"></div>
+
+<script>
+document.addEventListener('submit',e=>{e.preventDefault();location.href='./'},true)
+document.addEventListener('click',e=>{
+const a=e.target.closest('a'),b=e.target.closest('.cards button');
+if(b||a?.hash==='#try'||a?.hash==='#top'){e.preventDefault();location.href='./'}
+if(a?.hash==='#library'){e.preventDefault();location.href='./#story'}
+})
+</script></body></html>
