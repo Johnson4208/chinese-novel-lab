@@ -1,4 +1,4 @@
-body.in-shelf{background-color:#fbf9ee;grid-template-rows:clamp(58px,7.5vh,74px) minmax(0,1fr)}
+body.in-shelf{background-color:#fbf9ee;grid-template-rows:var(--header-height) minmax(0,1fr)}
 .in-shelf>.meta,.in-shelf>main,.in-shelf>footer{display:none}
 #shelf{width:92%;max-width:1740px;margin:auto;height:100%;display:grid;grid-template-rows:11vh 6.75vh 6.7vh minmax(0,1fr) 7.5vh;color:#191c18;--type:clamp(13px,1vw,18px)}
 #shelf button,#shelf input,#shelf select{font-size:var(--type);font-family:Arial,sans-serif}

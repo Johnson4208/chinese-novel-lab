@@ -1,9 +1,5 @@
-body.paper,body.reading-paper:not(.in-shelf){background:#fffefa;color:#181917}
-body.paper{display:block;min-height:100dvh;height:auto}
-.paper header,.reading-paper:not(.in-shelf) header{background:#faf9f5;border-color:#deddd7;min-height:56px}
-.paper .brand img,.reading-paper:not(.in-shelf) .brand img{display:none}
-.paper .brand strong i,.reading-paper:not(.in-shelf) .brand strong i{display:none}
-.paper nav .active{background:transparent;color:#9c2a1c;box-shadow:inset 0 -2px #b43928;border-radius:0}
+body.paper,body.reading-paper:not(.in-shelf){background:#fffefa}
+body.paper{min-height:100dvh;height:auto;align-content:start;grid-template-columns:minmax(0,1fr);grid-template-rows:var(--header-height) auto}
 #shelf.press{display:block;width:92%;max-width:1400px;height:auto;--ink:#171918;--brick:#a13222;--rule:#d5d3cc;--serif:"Reader Noto Serif",Georgia,"Times New Roman",serif;color:var(--ink)}
 #shelf.press :focus-visible{outline-color:var(--brick)}
 .press .shelf-head,.press .shelf-filter,.press .shelf-sub,.press #pageBar{display:none}
