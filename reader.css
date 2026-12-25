@@ -1,3 +1,4 @@
+html{scrollbar-gutter:stable}
 @font-face{font-family:"Reader Noto Serif";src:url("./fonts/vi-Regular.woff") format("woff");font-style:normal;font-weight:400;font-display:swap}
 @font-face{font-family:"Reader Noto Serif";src:url("./fonts/vi-Bold.woff") format("woff");font-style:normal;font-weight:700;font-display:swap}
 @font-face{font-family:"Reader Noto Serif";src:url("./fonts/vi-Italic.woff") format("woff");font-style:italic;font-weight:400;font-display:swap}
