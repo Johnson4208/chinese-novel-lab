@@ -2,7 +2,7 @@ const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;')
 const state=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');
 for(const k of ['answers','rich','finished','lex','dates','positions'])state[k]??={};
 state.stories??=[];state.mode??='zh-vi';state.pin??=true;state.sound??=true;
-const books=[lake,starter,...state.stories],today=()=>new Date().toLocaleDateString('sv-SE');
+const books=[lake,...shelfStories,starter,...state.stories],today=()=>new Date().toLocaleDateString('sv-SE');
 let book=books.find(b=>b.id===state.currentStoryId)||lake,pos=state.positions[book.id]||0,show=false,ch,cn,rate=1,voice=null,timer;
 function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));return true}catch{msg('Không thể lưu. Hãy sao chép bài trước khi rời trang.');return false}}
 function msg(s){$('toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',3200)}
@@ -58,7 +58,11 @@ function go(i){
  let category=book===lake||book.type==='article'?'article':'story';
  $('breadcrumb').textContent='Thư viện　›　'+(category==='story'?'Thư viện truyện':'Bài báo miễn phí')+'　›';$('breadcrumb').onclick=()=>openPanel(category);
  $('title').textContent=book.title;$('detail').textContent=(ch.title||'Bài đọc luyện dịch')+'  ·  '+(book.level||'Bài cá nhân');
- $('bar').max=total;$('bar').value=i+1;$('picture').hidden=book!==lake;
+ $('bar').max=total;$('bar').value=i+1;$('picture').hidden=book!==lake&&!book.cover;
+ $('picture').querySelector('img').src=book.cover||'lake.webp';
+ $('picture').querySelector('img').alt=book.cover?book.title:'Sen, thuyền và đình bên Tây Hồ';
+ $('picture').querySelector('figcaption').textContent=book.cover?book.title:'Địa danh · Tây Hồ (Hàng Châu)';
+ if(book.url)$('detail').innerHTML=esc(book.level)+' · Phỏng theo <a class="origin" target="_blank" rel="noopener noreferrer" href="'+esc(book.url)+'">'+esc(book.credit)+' ↗</a>';
  $('copyChinese').hidden=!cn;
  $('language').textContent=cn?'Văn bản tiếng Trung':'Văn bản tiếng Việt';$('writing').textContent='Bản dịch tiếng '+(cn?'Việt':'Trung')+' · Đoạn '+pad(i+1);
  $('editor').lang=cn?'vi':'zh-CN';$('editor').innerHTML=clean(state.rich[key()]||esc(state.answers[key()]||''));$('editor').scrollTop=0;
@@ -73,10 +77,12 @@ function finish(){if(!$('editor').innerText.trim())return msg('Hãy viết bản
 function forward(){if(!$('editor').innerText.trim())return msg('Hãy viết bản dịch trước.');state.finished[key()]=true;draft();if(!save())return;if(pos+1<book.chapters.length)go(pos+1);else msg('Đã lưu đoạn cuối.')}
 function complete(){let left=book.chapters.findIndex((_,i)=>!state.answers[key(i)]?.trim());if(left!==-1){go(left);return msg('Hãy dịch đoạn '+(left+1)+' để hoàn thành chương.')}book.chapters.forEach((_,i)=>state.finished[key(i)]=true);save();status();openPanel('stats')}
 function dialog(t,html){$('heading').textContent=t;$('panel').innerHTML=html;$('modal').showModal()}
-function selectBook(i){book=books[i];$('modal').close();go(state.positions[book.id]||0)}
+function selectBook(i){if(document.body.classList.contains('in-shelf'))leaveShelf();book=books[i];$('modal').close();go(state.positions[book.id]||0)}
 function openPanel(k){
+ if(k==='story')return enterShelf();
+ if(k==='read'&&document.body.classList.contains('in-shelf'))return leaveShelf();
  if(k==='read'||k==='settings')return dialog('Cài đặt đọc','<label>Hướng dịch<select id="direction"><option value="zh-vi">Trung → Việt</option><option value="vi-zh" '+(!cn?'selected':'')+'>Việt → Trung</option></select></label><label>Cỡ chữ<input type="range" min="0.8" max="1.4" step="0.1" value="'+(state.scale||1)+'" id="size"></label><button class="green" onclick="applySettings()">Áp dụng</button>');
- if(k==='story'||k==='article')return dialog(k==='story'?'Thư viện truyện':'Bài báo miễn phí',books.map((b,i)=>((b===lake||b.type==='article')===(k==='article'))?'<button onclick="selectBook('+i+')"><b>'+esc(b.title)+'</b><small>'+b.chapters.length+' đoạn · '+esc(b.level||'Bài cá nhân')+'</small></button>':'').join(''));
+ if(k==='article')return dialog('Bài báo miễn phí',books.map((b,i)=>(b===lake||b.type==='article')?'<button onclick="selectBook('+i+')"><b>'+esc(b.title)+'</b><small>'+b.chapters.length+' đoạn · '+esc(b.level||'Bài cá nhân')+'</small></button>':'').join(''));
  if(k==='words')return dialog('Sổ từ vựng',Object.values(state.lex).map(w=>'<p>'+esc(w.join(' · '))+'</p>').join('')||'Chọn một từ ở cột tra cứu để lưu vào sổ.');
  if(k==='hint')return dialog('Gợi ý văn học',cn&&ch.tip?esc(ch.tip):'Hãy xác định chủ thể và hành động chính trước, sau đó thêm các chi tiết về thời gian và không gian.');
  if(k==='stats')return dialog('Tiến bộ · '+(cn?'Trung → Việt':'Việt → Trung'),books.map(b=>'<p>'+esc(b.title)+' · '+b.chapters.filter((_,i)=>state.finished[key(i,b)]).length+'/'+b.chapters.length+' đoạn hoàn thành</p>').join('')+'<p>'+Object.keys(state.dates).length+' ngày luyện dịch · '+Object.keys(state.lex).length+' từ đã lưu</p>');
@@ -86,7 +92,7 @@ function openPanel(k){
 }
 function applySettings(){state.mode=$('direction').value;state.scale=$('size').value;$('modal').close();go(pos)}
 paintIcons();go(pos);
-if(location.hash==='#story'||location.hash==='#article')openPanel(location.hash.slice(1));
+if(location.hash==='#article')openPanel(location.hash.slice(1));
 
 // Only the base characters are text nodes. Keep paragraph breaks in plain-text copies.
 const passage = $('text');
@@ -123,3 +129,4 @@ $('copyChinese').onclick = async () => {
    msg('Đã chọn đoạn tiếng Trung. Hãy dùng lệnh Sao chép trên thiết bị.');
  }
 };
+
