@@ -1,11 +1,11 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>纸间 · Chinese Novel Lab</title><link rel="preload" href="./fonts/vi-Regular.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="./reader.css?v=han-2"><link rel="stylesheet" href="./shelf.css?v=1"></head>
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>纸间 · Chinese Novel Lab</title><link rel="preload" href="./fonts/vi-Regular.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="./reader.css?v=han-2"><link rel="stylesheet" href="./shelf.css?v=news2"></head>
 <body>
 <header><a href="./welcome.html" class="brand"><img src="teapot.webp" alt=""><div><strong>纸间 · Chinese Novel Lab <i data-i="Leaf"></i></strong><small>Phòng đọc & Luyện dịch</small></div></a>
 <nav><button class="active" onclick="openPanel('read')" data-i="BookOpen">Phòng đọc & Dịch</button><button onclick="openPanel('story')" data-i="Library">Thư viện truyện</button><button onclick="openPanel('article')" data-i="Newspaper">Bài báo miễn phí</button><button onclick="openPanel('words')" data-i="NotebookPen">Sổ từ vựng</button><button onclick="openPanel('stats')" data-i="Trophy">Tiến bộ</button></nav>
 <div class="tools"><a class="btn" href="./welcome.html" data-i="CircleUserRound">Tài khoản</a><button id="days" onclick="openPanel('stats')" data-i="Flame"></button><button title="Thông báo" data-i="Bell" onclick="openPanel('news')"></button><button class="orange" data-i="Plus" onclick="openPanel('add')">Thêm truyện/bài báo</button></div></header>
 <section id="shelf" hidden aria-labelledby="shelf-title">
   <div class="shelf-head">
-    <div><img src="covers/books.webp" alt=""><div><h1 id="shelf-title">Thư viện truyện</h1><p>Truyện ngắn miễn phí từ nhiều nguồn</p></div></div>
+    <div><img id="shelfLogo" src="covers/books.webp" alt=""><span hidden id="pressLogo" data-i="Newspaper"></span><div><h1 id="shelf-title">Thư viện truyện</h1><p>Truyện ngắn miễn phí từ nhiều nguồn</p></div></div>
     <label class="shelf-search"><span id="glass"></span><input type="search" id="searchStory" placeholder="Tìm tên truyện, tác giả…" aria-label="Tìm tên truyện, tác giả"></label>
   </div>
   <div class="shelf-filter">
@@ -13,7 +13,7 @@
     <div class="shelf-order"><label><span id="listIcon"></span><select id="genres" aria-label="Lọc theo thể loại"></select></label>
     <label><span id="dateIcon"></span><select id="order" aria-label="Sắp xếp"><option value="recent">Mới nhất</option><option value="short">Ngắn nhất</option><option value="long">Dài nhất</option><option value="easy">Dễ đến khó</option><option value="name">Tên A–Z</option></select></label></div>
   </div>
-  <div class="shelf-sub"><h2><img alt="" src="covers/sprig.webp">Kệ truyện minh họa</h2><button id="favorites" aria-pressed="false" title="Chỉ hiện truyện đã lưu"></button></div>
+  <div class="shelf-sub"><h2><img alt="" src="covers/sprig.webp">Kệ truyện minh họa</h2><div class="savedTools"><button id="sampleLake" hidden title="Hàng Châu đón mùa sen nở bên Tây Hồ">Bài mẫu Tây Hồ</button><button id="favorites" aria-pressed="false" title="Chỉ hiện truyện đã lưu"></button></div></div>
   <div id="shelfGrid" aria-live="polite"></div>
   <div id="pageBar" role="group" aria-label="Trang truyện"></div>
 </section>
@@ -26,10 +26,10 @@
 <article class="writer"><h2 data-i="PenLine"><span id="writing"></span><button data-i="Pencil" title="Viết bản dịch" onclick="$('editor').focus()"></button></h2>
 <div class="format"><button onclick="fmt('bold')" title="In đậm"><b>B</b></button><button onclick="fmt('italic')" title="In nghiêng"><i>I</i></button><button onclick="fmt('underline')" title="Gạch chân"><u>U</u></button><span data-i="NotebookPen" id="count"></span><span id="saved"></span></div>
 <div id="editor" role="textbox" contenteditable="true" aria-multiline="true" aria-label="Bản dịch của bạn" data-placeholder="Viết bản dịch của bạn ở đây…"></div>
-<div class="actions"><button id="done" onclick="finish()"></button><button class="orange" data-i="Save" onclick="forward()" id="forward"></button><button data-i="Lightbulb" onclick="openPanel('hint')">Gợi ý văn học</button></div></article>
+<div class="actions"><button id="done" onclick="finish()"></button><button class="orange" data-i="Save" onclick="forward()" id="forward"></button><button id="hintButton" data-i="Lightbulb" onclick="openPanel('hint')">Gợi ý văn học</button></div></article>
 <article class="lookup"><h2>Tra cứu & bản mẫu</h2><section class="reference"><button onclick="toggle('sample')" data-i="Sparkles">Bản dịch tham khảo</button><div id="reference"></div></section>
 <h3 data-i="Sprout">Từ vựng & Hán Việt</h3><div id="dictionary"></div><section class="culture"><h3 data-i="Leaf" id="cultureTitle"></h3><div id="note"></div></section></article></main>
 <footer><button id="back" onclick="go(pos-1)" data-i="ArrowLeft"></button><div id="dots"></div><div><button id="next" onclick="go(pos+1)"></button><button class="green" onclick="complete()" data-i="CheckCheck">Hoàn thành chương này</button></div></footer>
 <dialog id="modal"><button onclick="$('modal').close()" data-i="X" aria-label="Đóng" class="close"></button><h2 id="heading"></h2><div id="panel"></div></dialog><div id="toast" role="status"></div>
-<script src="icons.js"></script><script src="lessons.js"></script><script src="shelf-data.js"></script><script src="shelf-icons.js"></script><script src="reader.js?v=shelf-1"></script><script src="shelf.js?v=1"></script></body></html>
+<script src="icons.js"></script><script src="lessons.js"></script><script src="shelf-data.js"></script><script src="news-data.js?v=1"></script><script src="shelf-icons.js"></script><script src="reader.js?v=news2"></script><script src="shelf.js?v=news2"></script></body></html>
 

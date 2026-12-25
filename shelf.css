@@ -60,3 +60,17 @@ body.in-shelf{background-color:#fbf9ee;grid-template-rows:clamp(58px,7.5vh,74px)
 #shelf .flag{top:3%;right:1.7%;width:clamp(33px,8.3%,48px);height:auto;aspect-ratio:1}
 #shelf .story-open .cover{min-height:0}
 .shelf-card .story-open:hover .readArrow{background:#cfe5b4}
+#pressLogo svg{width:clamp(32px,2.5vw,48px);height:auto;color:#567849;stroke-width:1.5;margin-top:1px}
+.savedTools{display:flex;gap:8px;align-items:center}
+#shelf #sampleLake{font-size:clamp(12px,.88vw,16px);background:none;color:#665d46;border:none;padding:4px}
+#shelf.press .byline{gap:clamp(7px,.8vw,17px);color:#403c33}
+.press .byline>span:first-child{padding-right:clamp(7px,.8vw,17px)}
+.press .byline>span:first-child svg{color:#61754f}
+.press .byline time{font-variant-numeric:tabular-nums}
+.press .shelf-head p{color:#575447;font-size:clamp(13px,1.02vw,18px)}
+.press .description>b{font-size:clamp(16px,min(1.35vw,2.6vh),26px);white-space:nowrap}
+.press .story-open img[src$="air.webp"]{object-position:50% 15%}
+.press .story-open img[src$="robot.webp"]{object-position:50% 5%}
+.press .story-open img[src$="books.webp"]{object-position:50% 27%}
+@media(max-width:800px){.press .description{padding-inline:10px}.press .byline>span{gap:3px}.press .byline{font-size:11.5px}}
+@media(max-width:390px){.press .byline .readArrow,.press .shelf-sub h2 img{display:none}.press .byline .grade{margin-left:auto}.press .shelf-sub h2{font-size:14px}.press .savedTools{gap:2px}.press .shelf-head p{font-size:12px}}

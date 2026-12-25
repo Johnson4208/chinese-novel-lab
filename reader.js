@@ -2,7 +2,7 @@ const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;')
 const state=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');
 for(const k of ['answers','rich','finished','lex','dates','positions'])state[k]??={};
 state.stories??=[];state.mode??='zh-vi';state.pin??=true;state.sound??=true;
-const books=[lake,...shelfStories,starter,...state.stories],today=()=>new Date().toLocaleDateString('sv-SE');
+const books=[lake,...shelfStories,starter,...newsArticles,...state.stories],today=()=>new Date().toLocaleDateString('sv-SE');
 let book=books.find(b=>b.id===state.currentStoryId)||lake,pos=state.positions[book.id]||0,show=false,ch,cn,rate=1,voice=null,timer;
 function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));return true}catch{msg('Không thể lưu. Hãy sao chép bài trước khi rời trang.');return false}}
 function msg(s){$('toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',3200)}
@@ -62,12 +62,13 @@ function go(i){
  $('picture').querySelector('img').src=book.cover||'lake.webp';
  $('picture').querySelector('img').alt=book.cover?book.title:'Sen, thuyền và đình bên Tây Hồ';
  $('picture').querySelector('figcaption').textContent=book.cover?book.title:'Địa danh · Tây Hồ (Hàng Châu)';
- if(book.url)$('detail').innerHTML=esc(book.level)+' · Phỏng theo <a class="origin" target="_blank" rel="noopener noreferrer" href="'+esc(book.url)+'">'+esc(book.credit)+' ↗</a>';
+ if(book.url)$('detail').innerHTML=esc(book.level)+(book.date?' · Biên soạn theo ':' · Phỏng theo ')+'<a class="origin" target="_blank" rel="noopener noreferrer" href="'+esc(book.url)+'">'+esc(book.credit)+' ↗</a>'+(book.date?' · '+book.date.split('-').reverse().join('/'):'');
  $('copyChinese').hidden=!cn;
  $('language').textContent=cn?'Văn bản tiếng Trung':'Văn bản tiếng Việt';$('writing').textContent='Bản dịch tiếng '+(cn?'Việt':'Trung')+' · Đoạn '+pad(i+1);
  $('editor').lang=cn?'vi':'zh-CN';$('editor').innerHTML=clean(state.rich[key()]||esc(state.answers[key()]||''));$('editor').scrollTop=0;
  $('cultureTitle').innerHTML=icons.Leaf+(book===lake?' Ghi chú văn hóa (Tây Hồ)':' Ghi chú đọc');
- $('note').textContent=book===lake?'Đoạn Kiều là cây cầu nổi tiếng bên Tây Hồ, gắn với truyền thuyết Bạch Xà.':'Chú ý cách nhân vật xưng hô và những chi tiết gợi thời gian, địa điểm.';
+ $('hintButton').lastChild.textContent=book.type==='article'?'Gợi ý dịch':'Gợi ý văn học';
+ $('note').textContent=book.note&&cn?book.note:book.type==='article'?'Xác định sự kiện, địa điểm và thời gian. Giữ nguyên các con số khi dịch.':book===lake?'Đoạn Kiều là cây cầu nổi tiếng bên Tây Hồ, gắn với truyền thuyết Bạch Xà.':'Chú ý cách nhân vật xưng hô và những chi tiết gợi thời gian, địa điểm.';
  $('back').innerHTML=icons.ArrowLeft+' Đoạn trước';$('back').disabled=i===0;$('next').disabled=i+1===total;$('next').innerHTML='Đoạn tiếp '+icons.ArrowRight;
  $('forward').innerHTML=icons.Save+(i+1===total?' Lưu bản dịch':' Lưu & chuyển đoạn →');
  $('dots').innerHTML=book.chapters.map((_,j)=>'<button aria-label="Đoạn '+(j+1)+'" onclick="go('+j+')" class="'+(j===i?'current':'')+'"></button>').join('')+'<br>Đoạn '+pad(i+1)+' / '+pad(total);
@@ -79,20 +80,21 @@ function complete(){let left=book.chapters.findIndex((_,i)=>!state.answers[key(i
 function dialog(t,html){$('heading').textContent=t;$('panel').innerHTML=html;$('modal').showModal()}
 function selectBook(i){if(document.body.classList.contains('in-shelf'))leaveShelf();book=books[i];$('modal').close();go(state.positions[book.id]||0)}
 function openPanel(k){
- if(k==='story')return enterShelf();
+ if(k==='story'||k==='article')return enterShelf(k);
  if(k==='read'&&document.body.classList.contains('in-shelf'))return leaveShelf();
  if(k==='read'||k==='settings')return dialog('Cài đặt đọc','<label>Hướng dịch<select id="direction"><option value="zh-vi">Trung → Việt</option><option value="vi-zh" '+(!cn?'selected':'')+'>Việt → Trung</option></select></label><label>Cỡ chữ<input type="range" min="0.8" max="1.4" step="0.1" value="'+(state.scale||1)+'" id="size"></label><button class="green" onclick="applySettings()">Áp dụng</button>');
- if(k==='article')return dialog('Bài báo miễn phí',books.map((b,i)=>(b===lake||b.type==='article')?'<button onclick="selectBook('+i+')"><b>'+esc(b.title)+'</b><small>'+b.chapters.length+' đoạn · '+esc(b.level||'Bài cá nhân')+'</small></button>':'').join(''));
+
  if(k==='words')return dialog('Sổ từ vựng',Object.values(state.lex).map(w=>'<p>'+esc(w.join(' · '))+'</p>').join('')||'Chọn một từ ở cột tra cứu để lưu vào sổ.');
- if(k==='hint')return dialog('Gợi ý văn học',cn&&ch.tip?esc(ch.tip):'Hãy xác định chủ thể và hành động chính trước, sau đó thêm các chi tiết về thời gian và không gian.');
+ if(k==='hint')return dialog(book.type==='article'?'Gợi ý dịch':'Gợi ý văn học',cn&&(ch.tip||book.note)?esc(ch.tip||book.note):'Hãy xác định chủ thể và hành động chính trước, sau đó thêm các chi tiết về thời gian và không gian.');
  if(k==='stats')return dialog('Tiến bộ · '+(cn?'Trung → Việt':'Việt → Trung'),books.map(b=>'<p>'+esc(b.title)+' · '+b.chapters.filter((_,i)=>state.finished[key(i,b)]).length+'/'+b.chapters.length+' đoạn hoàn thành</p>').join('')+'<p>'+Object.keys(state.dates).length+' ngày luyện dịch · '+Object.keys(state.lex).length+' từ đã lưu</p>');
  if(k==='news')return dialog('Thông báo',state.finished[key()]?'Bạn đã hoàn thành đoạn này.':state.answers[key()]?.trim()?'Bản dịch đang viết đã được lưu trên trình duyệt này.':'Chưa có thông báo mới.');
  dialog('Thêm truyện / bài báo','<form id="add"><label>Loại bài<select name="type"><option value="story">Truyện</option><option value="article">Bài báo</option></select></label><label>Tiêu đề<input required name="title"></label><label>Tiếng Trung<textarea required name="zh"></textarea></label><label>Tiếng Việt<textarea required name="vi"></textarea></label>Bài thêm chỉ lưu trong trình duyệt này.<button class="orange">Lưu và mở bài</button></form>');
+ if(location.hash==='#article')$('add').elements.type.value='article';
  $('add').onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));if(![d.zh,d.vi,d.title].every(x=>x.trim()))return;let b={title:d.title,type:d.type,id:'story-'+Date.now(),chapters:[{zh:d.zh,vi:d.vi,words:[]}]};state.stories.push(b);books.push(b);selectBook(books.length-1)}
 }
 function applySettings(){state.mode=$('direction').value;state.scale=$('size').value;$('modal').close();go(pos)}
 paintIcons();go(pos);
-if(location.hash==='#article')openPanel(location.hash.slice(1));
+
 
 // Only the base characters are text nodes. Keep paragraph breaks in plain-text copies.
 const passage = $('text');
