@@ -34,8 +34,8 @@ function source(){
  let py=ch.py?.split('\n')[n]?.split(' ')||[],j=0,out='';
  for(let i=0;i<line.length;){
  let w=cn?ch.words.findIndex(a=>line.startsWith(a[0],i)):-1,s=w<0?line[i]:ch.words[w][0];
- let html=Array.from(s).map(c=>{let p=/\p{Script=Han}/u.test(c)?py[j++]:null;return cn&&state.pin&&p?'<ruby>'+esc(c)+'<rt>'+esc(p)+'</rt></ruby>':esc(c)}).join('');
- out+=w<0?html:'<mark tabindex="0" role="button" onclick="defineWord('+w+')" onkeydown="if(event.key===\'Enter\')this.click()" title="'+esc(ch.words[w][2])+'">'+html+'</mark>';i+=s.length
+ let html=Array.from(s).map(c=>{let p=/\p{Script=Han}/u.test(c)?py[j++]:null;return cn&&state.pin&&p?'<ruby>'+esc(c)+'<rt aria-hidden="true" data-pinyin="'+esc(p)+'"></rt></ruby>':esc(c)}).join('');
+ out+=w<0?html:'<mark tabindex="0" role="button" onclick="if(!event.detail||window.getSelection()?.isCollapsed)defineWord('+w+')" onkeydown="if(event.key===\'Enter\')this.click()" title="'+esc(ch.words[w][2])+'">'+html+'</mark>';i+=s.length
  }return '<p>'+out+'</p>'
  }).join('');
  $('dictionary').innerHTML=(!cn&&!show)?'<button onclick="toggle(\'sample\')">Mở từ vựng và bản mẫu</button>':ch.words.map(([w,p,v,h],i)=>'<button class="word" onclick="remember('+i+')">'+icons[['Flower2','Leaf','Coffee','Mountain'][i%4]]+'<span><b>'+esc(w)+'</b> ('+esc(p)+') · '+esc(v)+(h?'<small>Hán Việt · '+esc(h)+'</small>':'')+'</span>'+icons[state.lex[w]?'Check':'Bookmark']+'</button>').join('')||'Đoạn này chưa có chú giải.';
@@ -59,6 +59,7 @@ function go(i){
  $('breadcrumb').textContent='Thư viện　›　'+(category==='story'?'Thư viện truyện':'Bài báo miễn phí')+'　›';$('breadcrumb').onclick=()=>openPanel(category);
  $('title').textContent=book.title;$('detail').textContent=(ch.title||'Bài đọc luyện dịch')+'  ·  '+(book.level||'Bài cá nhân');
  $('bar').max=total;$('bar').value=i+1;$('picture').hidden=book!==lake;
+ $('copyChinese').hidden=!cn;
  $('language').textContent=cn?'Văn bản tiếng Trung':'Văn bản tiếng Việt';$('writing').textContent='Bản dịch tiếng '+(cn?'Việt':'Trung')+' · Đoạn '+pad(i+1);
  $('editor').lang=cn?'vi':'zh-CN';$('editor').innerHTML=clean(state.rich[key()]||esc(state.answers[key()]||''));$('editor').scrollTop=0;
  $('cultureTitle').innerHTML=icons.Leaf+(book===lake?' Ghi chú văn hóa (Tây Hồ)':' Ghi chú đọc');
@@ -86,3 +87,39 @@ function openPanel(k){
 function applySettings(){state.mode=$('direction').value;state.scale=$('size').value;$('modal').close();go(pos)}
 paintIcons();go(pos);
 if(location.hash==='#story'||location.hash==='#article')openPanel(location.hash.slice(1));
+
+// Only the base characters are text nodes. Keep paragraph breaks in plain-text copies.
+const passage = $('text');
+document.addEventListener('copy', event => {
+ const selection = window.getSelection();
+ if (!cn || !event.clipboardData || !selection?.rangeCount || selection.isCollapsed) return;
+ const range = selection.getRangeAt(0);
+ if (!passage.contains(range.commonAncestorContainer)) return;
+ const lines = [];
+ for (const paragraph of passage.children) {
+   if (!range.intersectsNode(paragraph)) continue;
+   const part = document.createRange();
+   part.selectNodeContents(paragraph);
+   if (paragraph.contains(range.startContainer)) part.setStart(range.startContainer, range.startOffset);
+   if (paragraph.contains(range.endContainer)) part.setEnd(range.endContainer, range.endOffset);
+   lines.push(part.toString());
+ }
+ if (lines.length) {
+   event.clipboardData.setData('text/plain',lines.join('\n'));
+   event.preventDefault();
+ }
+});
+$('copyChinese').onclick = async () => {
+ if (!cn) return;
+ try {
+   await navigator.clipboard.writeText(ch.zh);
+   msg('Đã sao chép chữ Hán, không kèm pinyin.');
+ } catch {
+   const range = document.createRange();
+   range.selectNodeContents(passage);
+   const selection = window.getSelection();
+   selection.removeAllRanges();
+   selection.addRange(range);
+   msg('Đã chọn đoạn tiếng Trung. Hãy dùng lệnh Sao chép trên thiết bị.');
+ }
+};

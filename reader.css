@@ -13,3 +13,10 @@ main{display:grid;grid-template-columns:35fr 37fr 25.5fr;gap:1.25vw;padding:18px
 #editor:empty::before,#text:lang(vi){font-family:"Reader Noto Serif","Times New Roman",serif}
 #editor:empty::before{pointer-events:none;color:#807a6d}
 #editor,#text:lang(vi){letter-spacing:normal;word-spacing:normal}
+
+#text rt{pointer-events:none;-webkit-user-select:none;user-select:none}
+#text rt::before{content:attr(data-pinyin)}
+#text,#text mark,#text ruby{-webkit-user-select:text;user-select:text}
+#copyChinese{margin-left:auto;color:var(--leaf);border:1px solid #d7dfca;background:#f2f6e9;padding:4px 8px;font-weight:500;font-size:12px}
+#copyChinese:hover{background:#e6efdd}
+.source h2{height:auto;flex-wrap:wrap}
