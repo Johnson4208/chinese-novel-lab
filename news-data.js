@@ -3,7 +3,7 @@ const newsArticles = [
   {
     "id": "news-rail",
     "type": "article",
-    "title": "Tuyến cao tốc nối ga Triệu Khánh Đông",
+    "title": "Đường sắt cao tốc Chu Hải – Triệu Khánh nối vào ga Triệu Khánh Đông",
     "han": "珠肇高铁接入肇庆东站",
     "hsk": 6,
     "level": "HSK 6",
@@ -12,7 +12,7 @@ const newsArticles = [
     "note": "Phân biệt 接入 (kết nối vào mạng lưới) với 开通 (chính thức thông tuyến). Bài báo nói về một mốc xây dựng.",
     "credit": "新华网",
     "url": "https://www.gd.news.cn/20261220/6ddbe15e6c6e446290c72eebb302809a/c.html",
-    "cover": "covers/news/rail.webp",
+    "cover": "covers/news/rail.webp?photo=1",
     "chapters": [
       {
         "zh": "十二月十八日清晨，珠海至肇庆的高铁线路接入了肇庆东站。",
@@ -70,12 +70,19 @@ const newsArticles = [
           ]
         ]
       }
-    ]
+    ],
+    "photo": {
+      "name": "玉米",
+      "license": "by/4.0",
+      "caption": "Tàu CR400AF-Z tại ga Bắc Kinh Tây, tháng 7/2026.",
+      "src": "https://commons.wikimedia.org/wiki/File:CR400AF-Z_at_Beijingxi_Railway_Station_%28Jul_2026%29.jpg",
+      "summary": "Tuyến đường sắt cao tốc Chu Hải – Triệu Khánh vừa nối vào ga Triệu Khánh Đông. Đây là bước quan trọng để liên thông với hai tuyến đường sắt khác ở miền nam Trung Quốc."
+    }
   },
   {
     "id": "news-ice",
     "type": "article",
-    "title": "Mùa băng tuyết ở Cáp Nhĩ Tân",
+    "title": "Cáp Nhĩ Tân mở cửa công viên băng tuyết",
     "han": "哈尔滨冰雪大世界开园了",
     "hsk": 2,
     "level": "HSK 2",
@@ -84,7 +91,7 @@ const newsArticles = [
     "note": "Để ý thứ tự tháng, ngày, buổi và giờ trong câu đầu. Khi dịch sang tiếng Việt, bạn có thể đảo thứ tự để câu tự nhiên hơn.",
     "credit": "新华网",
     "url": "https://www.news.cn/local/20261216/6ae4f341fdbb4a17be37ef9eb92a2013/c.html",
-    "cover": "covers/news/ice.webp",
+    "cover": "covers/news/ice.webp?photo=1",
     "chapters": [
       {
         "zh": "十二月十六日上午十点，哈尔滨冰雪大世界开门了。",
@@ -142,12 +149,18 @@ const newsArticles = [
           ]
         ]
       }
-    ]
+    ],
+    "photo": {
+      "name": "Tracy Hunter",
+      "license": "by/2.0",
+      "caption": "Công viên băng tuyết ở Cáp Nhĩ Tân, năm 2013.",
+      "src": "https://commons.wikimedia.org/wiki/File:Harbin_Ice_and_Snow_Festival_2013.jpg"
+    }
   },
   {
     "id": "news-air",
     "type": "article",
-    "title": "Triển lãm hàng không ở Chu Hải",
+    "title": "Hơn 170 máy bay góp mặt tại triển lãm hàng không Chu Hải",
     "han": "珠海迎来第十六届中国航展",
     "hsk": 4,
     "level": "HSK 4",
@@ -156,7 +169,7 @@ const newsArticles = [
     "note": "届 dùng để đếm các kỳ triển lãm hoặc đại hội. 架 là lượng từ của máy bay. Chú ý vị trí của 多 sau số đếm tròn chục.",
     "credit": "新华网",
     "url": "https://www.news.cn/politics/20261207/2f16571719004d9f9970441c47c7733b/c.html",
-    "cover": "covers/news/air.webp",
+    "cover": "covers/news/air.webp?photo=1",
     "chapters": [
       {
         "zh": "十二月七日上午，第十六届中国航展在广东珠海开幕。",
@@ -219,7 +232,13 @@ const newsArticles = [
           ]
         ]
       }
-    ]
+    ],
+    "photo": {
+      "name": "Yuxuan1122",
+      "license": "by-sa/3.0",
+      "caption": "Đội Red Eagles tại triển lãm hàng không Chu Hải lần thứ 8.",
+      "src": "https://commons.wikimedia.org/wiki/File:%E7%AC%AC%E5%85%AB%E5%B1%8A%E7%8F%A0%E6%B5%B7%E8%88%AA%E5%B1%95_%E7%BE%8E%E5%9B%BD%E7%BA%A2%E9%B9%B0%E8%A1%A8%E6%BC%94%E9%98%9F.jpg"
+    }
   },
   {
     "id": "news-expo",
@@ -233,7 +252,7 @@ const newsArticles = [
     "note": "Một 亿 là 100 triệu. Hãy đổi số liệu sang tỷ trước khi dịch và phân biệt giá trị giao dịch dự kiến với doanh thu thực tế.",
     "credit": "新华网",
     "url": "https://www.news.cn/20261110/2c059332141d4bba93663bc2925c3735/c.html",
-    "cover": "covers/news/expo.webp",
+    "cover": "covers/news/expo.webp?photo=1",
     "chapters": [
       {
         "zh": "十一月十日，第九届中国国际进口博览会在上海落幕。共有四千一百四十二家企业参展，企业展的面积首次达到三十七万平方米。",
@@ -301,7 +320,13 @@ const newsArticles = [
           ]
         ]
       }
-    ]
+    ],
+    "photo": {
+      "name": "Government.ru",
+      "license": "by/4.0",
+      "caption": "Hội chợ Nhập khẩu Quốc tế Trung Quốc lần đầu tại Thượng Hải, năm 2018.",
+      "src": "https://commons.wikimedia.org/wiki/File:China_International_Import_Expo_in_Shanghai_-_2018_%28N3tWUKt73AeM4c0LuKXVeeEl8HUAqHBk%29.jpg"
+    }
   },
   {
     "id": "news-lotus",
@@ -315,7 +340,7 @@ const newsArticles = [
     "note": "从…到… đánh dấu điểm đầu và điểm cuối. 中旬 là khoảng ngày 11 đến 20 trong tháng.",
     "credit": "杭州日报",
     "url": "https://www.hzzx.gov.cn/content/2026-06/09/content_9236518.htm",
-    "cover": "covers/news/lotus.webp",
+    "cover": "covers/news/lotus.webp?photo=1",
     "chapters": [
       {
         "zh": "六月，杭州西湖的荷花开了。很多人来到湖边看花、拍照。",
@@ -373,7 +398,13 @@ const newsArticles = [
           ]
         ]
       }
-    ]
+    ],
+    "photo": {
+      "name": "Peter Dowley",
+      "license": "by/2.0",
+      "caption": "Sen bên Tây Hồ, Hàng Châu, tháng 6/2008.",
+      "src": "https://commons.wikimedia.org/wiki/File:Lotus_flower_at_West_Lake%2C_Hangzhou_%282790886703%29.jpg"
+    }
   },
   {
     "id": "news-ibis",
@@ -387,7 +418,7 @@ const newsArticles = [
     "note": "Khi gặp kết cấu 从…到…, hãy xác định hai địa danh trước. Câu cuối chuyển từ mục tiêu bảo tồn sang cách đạt mục tiêu.",
     "credit": "新华网",
     "url": "https://www.news.cn/20260522/298f74147c6b49a4bb7e23738b85b52a/c.html",
-    "cover": "covers/news/ibis.webp",
+    "cover": "covers/news/ibis.webp?photo=1",
     "chapters": [
       {
         "zh": "五月十一日，十只朱鹮离开陕西汉中，前往福建龙栖山自然保护区。这种鸟在福建消失多年后，终于重返当地。",
@@ -455,7 +486,13 @@ const newsArticles = [
           ]
         ]
       }
-    ]
+    ],
+    "photo": {
+      "name": "Bechology",
+      "license": "by/4.0",
+      "caption": "Cò quăm mào tại Nam Trịnh, Thiểm Tây, tháng 1/2026.",
+      "src": "https://commons.wikimedia.org/wiki/File:Flying_Crested_Ibis_%28Nipponia_nippon%29%2C_Nanzheng%2C_Shaanxi%2C_China%2C_2026.jpg"
+    }
   },
   {
     "id": "news-books",
@@ -469,7 +506,7 @@ const newsArticles = [
     "note": "Phân biệt 看书 (đọc sách) và 读出来 (đọc thành tiếng). Trong câu 还没…就…, việc sau xảy ra sớm hơn dự đoán.",
     "credit": "新华网",
     "url": "https://www.news.cn/ci/20260424/e0e8553e4e794ffb89d9c947fd38ecc9/c.html",
-    "cover": "covers/news/books.webp",
+    "cover": "covers/news/books.webp?photo=1",
     "chapters": [
       {
         "zh": "四月二十三日是世界读书日。晚上七点，北京的几家书店一起举办了读书活动。",
@@ -532,7 +569,13 @@ const newsArticles = [
           ]
         ]
       }
-    ]
+    ],
+    "photo": {
+      "name": "Another Believer",
+      "license": "by-sa/4.0",
+      "caption": "Nhà sách Vương Phủ Tỉnh ở Bắc Kinh, năm 2016.",
+      "src": "https://commons.wikimedia.org/wiki/File:201611_Wangfujing_Bookstore_exterior.jpg"
+    }
   },
   {
     "id": "news-robot",
@@ -546,7 +589,7 @@ const newsArticles = [
     "note": "半马 là cách gọi tắt của 半程马拉松. Trong kết quả chạy, 净用时 được tính từ lúc qua vạch xuất phát đến khi qua vạch đích.",
     "credit": "新华网",
     "url": "https://www.news.cn/20260419/02fd62bc99684d148d68a49687ecfe6a/c.html",
-    "cover": "covers/news/robot.webp",
+    "cover": "covers/news/robot.webp?photo=1",
     "chapters": [
       {
         "zh": "四月十九日早上，北京亦庄举行了一场特别的比赛。参加半程马拉松的，除了跑步爱好者，还有一百多个机器人。",
@@ -614,7 +657,13 @@ const newsArticles = [
           ]
         ]
       }
-    ]
+    ],
+    "photo": {
+      "name": "Sayanesy",
+      "license": "zero",
+      "caption": "Robot Unitree G1 tại triển lãm năm 2024.",
+      "src": "https://commons.wikimedia.org/wiki/File:Unitree_G1.jpg"
+    }
   },
   {
     "id": "news-boats",
@@ -628,7 +677,7 @@ const newsArticles = [
     "note": "Chữ 多 đứng sau một số tròn để chỉ số lượng nhỉnh hơn mốc đó. Chú ý lượng từ 支 đi với đội và 名 đi với người.",
     "credit": "新华网",
     "url": "https://www.news.cn/photo/20250601/3aa43963491d4ac080dcbe375de4cf4b/c.html",
-    "cover": "covers/news/boats.webp",
+    "cover": "covers/news/boats.webp?photo=1",
     "chapters": [
       {
         "zh": "六月一日，广州在珠江上举办了国际龙舟邀请赛。二〇二五年正好是这项比赛创办四十周年。",
@@ -696,7 +745,13 @@ const newsArticles = [
           ]
         ]
       }
-    ]
+    ],
+    "photo": {
+      "name": "Newnujilb",
+      "license": "by-sa/4.0",
+      "caption": "Lễ hội thuyền rồng ở Đại Đường, Quảng Châu, năm 2011.",
+      "src": "https://commons.wikimedia.org/wiki/File:Dragon_Boat_Festival_in_Datang.jpg"
+    }
   },
   {
     "id": "news-panda",
@@ -710,7 +765,7 @@ const newsArticles = [
     "note": "Dùng 只 để đếm gấu trúc. Trong câu có 叫, tên riêng đứng ngay sau động từ này.",
     "credit": "新华网",
     "url": "https://www.news.cn/gangao/20250527/7378e6f1bc214691a1aac635ae7889f9/c.html",
-    "cover": "covers/news/panda.webp",
+    "cover": "covers/news/panda.webp?photo=1",
     "chapters": [
       {
         "zh": "香港有两只大熊猫。它们是姐姐和弟弟。",
@@ -763,7 +818,13 @@ const newsArticles = [
           ]
         ]
       }
-    ]
+    ],
+    "photo": {
+      "name": "Tinho C.",
+      "license": "by-sa/3.0",
+      "caption": "Gấu trúc Lạc Lạc ở Hồng Kông, năm 2011.",
+      "src": "https://commons.wikimedia.org/wiki/File:Panda_Le_Le_8703.JPG"
+    }
   },
   {
     "id": "news-moon",
@@ -777,7 +838,7 @@ const newsArticles = [
     "note": "月背 là phía Mặt Trăng quay ra xa Trái Đất. Từ 约 đứng trước số để chỉ giá trị gần đúng. Một 亿 tương đương 100 triệu.",
     "credit": "新华网",
     "url": "https://www.news.cn/tech/20241225/17b1593c39e64adeb610531d652e306a/c.html",
-    "cover": "covers/news/moon.webp",
+    "cover": "covers/news/moon.webp?photo=1",
     "chapters": [
       {
         "zh": "经过五十三天的飞行，嫦娥六号返回器于二〇二四年六月二十五日在内蒙古着陆。它带回了一千九百三十五点三克来自月球背面的样品。",
@@ -845,7 +906,13 @@ const newsArticles = [
           ]
         ]
       }
-    ]
+    ],
+    "photo": {
+      "name": "NASA",
+      "license": "pd",
+      "caption": "Miệng hố Lobachevsky qua ống kính phi hành đoàn Apollo 11, năm 1969.",
+      "src": "https://commons.wikimedia.org/wiki/File:AS11-43-6450_Lobachevsky_crater.jpg"
+    }
   },
   {
     "id": "news-tea",
@@ -859,7 +926,7 @@ const newsArticles = [
     "note": "Cụm 列入…名录 thường được dùng trong tin về di sản. Để dịch câu cuối, hãy tìm động từ 组成 rồi xác định từng thành phần được liệt kê.",
     "credit": "新华网",
     "url": "https://www.moe.gov.cn/jyb_xwfb/s5147/202309/t20230918_1081255.html",
-    "cover": "covers/news/tea.webp",
+    "cover": "covers/news/tea.webp?photo=1",
     "chapters": [
       {
         "zh": "二〇二三年九月十七日，云南普洱景迈山的古茶林文化景观成为中国第五十七项世界遗产。",
@@ -922,6 +989,12 @@ const newsArticles = [
           ]
         ]
       }
-    ]
+    ],
+    "photo": {
+      "name": "xiquinhosilva",
+      "license": "by/4.0",
+      "caption": "Làng ở núi Cảnh Mại, Vân Nam, tháng 4/2026.",
+      "src": "https://commons.wikimedia.org/wiki/File:%E6%99%AF%E8%BF%88%E5%B1%B1_2026-04-06_12.jpg"
+    }
   }
 ];

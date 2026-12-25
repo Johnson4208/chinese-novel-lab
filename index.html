@@ -1,9 +1,21 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>纸间 · Chinese Novel Lab</title><link rel="preload" href="./fonts/vi-Regular.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="./reader.css?v=han-2"><link rel="stylesheet" href="./shelf.css?v=news2"></head>
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>纸间 · Chinese Novel Lab</title><link rel="preload" href="./fonts/vi-Regular.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="./reader.css?v=han-2"><link rel="stylesheet" href="./shelf.css?v=press3"><link rel="stylesheet" href="press.css?v=3"></head>
 <body>
 <header><a href="./welcome.html" class="brand"><img src="teapot.webp" alt=""><div><strong>纸间 · Chinese Novel Lab <i data-i="Leaf"></i></strong><small>Phòng đọc & Luyện dịch</small></div></a>
 <nav><button class="active" onclick="openPanel('read')" data-i="BookOpen">Phòng đọc & Dịch</button><button onclick="openPanel('story')" data-i="Library">Thư viện truyện</button><button onclick="openPanel('article')" data-i="Newspaper">Bài báo miễn phí</button><button onclick="openPanel('words')" data-i="NotebookPen">Sổ từ vựng</button><button onclick="openPanel('stats')" data-i="Trophy">Tiến bộ</button></nav>
 <div class="tools"><a class="btn" href="./welcome.html" data-i="CircleUserRound">Tài khoản</a><button id="days" onclick="openPanel('stats')" data-i="Flame"></button><button title="Thông báo" data-i="Bell" onclick="openPanel('news')"></button><button class="orange" data-i="Plus" onclick="openPanel('add')">Thêm truyện/bài báo</button></div></header>
 <section id="shelf" hidden aria-labelledby="shelf-title">
+
+  <div id="mast" hidden>
+    <div class="issue"><time id="issueDate"></time><span>Ấn bản song ngữ Trung – Việt</span></div>
+    <h1 class="nameplate"><span lang="zh-CN" aria-hidden="true">纸<br>间</span>Thời báo Hoa ngữ</h1>
+    <div id="paperTools"></div>
+  </div>
+  <div id="paperNav" hidden>
+    <div id="topics" role="group" aria-label="Chủ đề"></div>
+    <div id="paperSelects">
+      <label><select id="paperLevel" aria-label="Trình độ HSK"><option value="0">Tất cả HSK</option></select></label>
+    </div>
+  </div>
   <div class="shelf-head">
     <div><img id="shelfLogo" src="covers/books.webp" alt=""><span hidden id="pressLogo" data-i="Newspaper"></span><div><h1 id="shelf-title">Thư viện truyện</h1><p>Truyện ngắn miễn phí từ nhiều nguồn</p></div></div>
     <label class="shelf-search"><span id="glass"></span><input type="search" id="searchStory" placeholder="Tìm tên truyện, tác giả…" aria-label="Tìm tên truyện, tác giả"></label>
@@ -13,8 +25,9 @@
     <div class="shelf-order"><label><span id="listIcon"></span><select id="genres" aria-label="Lọc theo thể loại"></select></label>
     <label><span id="dateIcon"></span><select id="order" aria-label="Sắp xếp"><option value="recent">Mới nhất</option><option value="short">Ngắn nhất</option><option value="long">Dài nhất</option><option value="easy">Dễ đến khó</option><option value="name">Tên A–Z</option></select></label></div>
   </div>
-  <div class="shelf-sub"><h2><img alt="" src="covers/sprig.webp">Kệ truyện minh họa</h2><div class="savedTools"><button id="sampleLake" hidden title="Hàng Châu đón mùa sen nở bên Tây Hồ">Bài mẫu Tây Hồ</button><button id="favorites" aria-pressed="false" title="Chỉ hiện truyện đã lưu"></button></div></div>
+  <div class="shelf-sub"><h2><img alt="" src="covers/sprig.webp">Kệ truyện minh họa</h2><div class="savedTools"><button id="favorites" aria-pressed="false" title="Chỉ hiện truyện đã lưu"></button></div></div>
   <div id="shelfGrid" aria-live="polite"></div>
+  <div id="paperFoot" hidden><span>Bài đọc biên soạn theo báo gốc · Trình độ HSK ước tính</span><div><button id="credits">Nguồn ảnh</button><button id="sampleLake">Bài mẫu Tây Hồ</button></div></div>
   <div id="pageBar" role="group" aria-label="Trang truyện"></div>
 </section>
 <section class="meta"><div><button class="crumb" id="breadcrumb"></button><h1 data-i="Newspaper"><span id="title"></span></h1><span id="detail"></span></div>
@@ -22,7 +35,7 @@
 <div class="options"><button data-i="Settings" onclick="openPanel('settings')">Cài đặt đọc</button><button data-i="Languages" id="pin" onclick="toggle('pin')">Pinyin <em></em></button><button data-i="Volume2" id="sound" onclick="toggle('sound')">Audio <em></em></button><button data-i="Sparkles" id="sample" onclick="toggle('sample')">Bản mẫu <em></em></button></div></section>
 <main><article class="source"><h2 data-i="BookA"><span id="language"></span><button hidden type="button" id="copyChinese" title="Sao chép toàn bộ đoạn tiếng Trung, không kèm pinyin">Sao chép chữ Hán</button></h2>
 <div class="audio" id="audio"><button id="play" onclick="speak()"></button><input id="seek" type="range" min="0" value="0" aria-label="Vị trí đọc"><button id="speed" onclick="rateNext()">Tốc độ 1.0×</button><button data-i="BookA" id="phon" onclick="toggle('pin')">Pinyin</button></div>
-<div id="text"></div><figure id="picture"><img src="lake.webp" alt="Sen, thuyền và đình bên Tây Hồ"><figcaption data-i="MapPin">Địa danh · Tây Hồ (Hàng Châu)</figcaption></figure></article>
+<div id="text"></div><figure id="picture"><img alt=""><figcaption data-i="MapPin">Địa danh · Tây Hồ (Hàng Châu)</figcaption></figure></article>
 <article class="writer"><h2 data-i="PenLine"><span id="writing"></span><button data-i="Pencil" title="Viết bản dịch" onclick="$('editor').focus()"></button></h2>
 <div class="format"><button onclick="fmt('bold')" title="In đậm"><b>B</b></button><button onclick="fmt('italic')" title="In nghiêng"><i>I</i></button><button onclick="fmt('underline')" title="Gạch chân"><u>U</u></button><span data-i="NotebookPen" id="count"></span><span id="saved"></span></div>
 <div id="editor" role="textbox" contenteditable="true" aria-multiline="true" aria-label="Bản dịch của bạn" data-placeholder="Viết bản dịch của bạn ở đây…"></div>
@@ -31,5 +44,5 @@
 <h3 data-i="Sprout">Từ vựng & Hán Việt</h3><div id="dictionary"></div><section class="culture"><h3 data-i="Leaf" id="cultureTitle"></h3><div id="note"></div></section></article></main>
 <footer><button id="back" onclick="go(pos-1)" data-i="ArrowLeft"></button><div id="dots"></div><div><button id="next" onclick="go(pos+1)"></button><button class="green" onclick="complete()" data-i="CheckCheck">Hoàn thành chương này</button></div></footer>
 <dialog id="modal"><button onclick="$('modal').close()" data-i="X" aria-label="Đóng" class="close"></button><h2 id="heading"></h2><div id="panel"></div></dialog><div id="toast" role="status"></div>
-<script src="icons.js"></script><script src="lessons.js"></script><script src="shelf-data.js"></script><script src="news-data.js?v=1"></script><script src="shelf-icons.js"></script><script src="reader.js?v=news2"></script><script src="shelf.js?v=news2"></script></body></html>
+<script src="icons.js"></script><script src="lessons.js"></script><script src="shelf-data.js"></script><script src="news-data.js?v=press3"></script><script src="shelf-icons.js"></script><script src="press.js?v=3"></script><script src="reader.js?v=press3"></script><script src="shelf.js?v=press3"></script></body></html>
 

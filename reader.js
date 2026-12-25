@@ -54,14 +54,20 @@ document.querySelector('.format').onmousedown=e=>e.preventDefault();
 function fmt(k){$('editor').focus();document.execCommand(k);draft()}
 function go(i){
  if(!book.chapters[i])return;stop();show=false;pos=i;state.currentStoryId=book.id;state.positions[book.id]=i;save();ch=book.chapters[i];cn=state.mode==='zh-vi';const total=book.chapters.length;
+ document.body.classList.toggle('reading-paper',book.type==='article'||book===lake);
  $('seek').max=ch.zh.length;$('seek').value=0;
  let category=book===lake||book.type==='article'?'article':'story';
  $('breadcrumb').textContent='Thư viện　›　'+(category==='story'?'Thư viện truyện':'Bài báo miễn phí')+'　›';$('breadcrumb').onclick=()=>openPanel(category);
  $('title').textContent=book.title;$('detail').textContent=(ch.title||'Bài đọc luyện dịch')+'  ·  '+(book.level||'Bài cá nhân');
  $('bar').max=total;$('bar').value=i+1;$('picture').hidden=book!==lake&&!book.cover;
- $('picture').querySelector('img').src=book.cover||'lake.webp';
+ const photo=book===lake?newsArticles.find(b=>b.id==='news-lotus'):book;
+ $('picture').querySelector('img').src=photo.cover||'lake.webp';
  $('picture').querySelector('img').alt=book.cover?book.title:'Sen, thuyền và đình bên Tây Hồ';
  $('picture').querySelector('figcaption').textContent=book.cover?book.title:'Địa danh · Tây Hồ (Hàng Châu)';
+ if(photo.photo){
+  $('picture').querySelector('img').alt=photo.photo.caption;
+  $('picture').querySelector('figcaption').innerHTML=photoCaption(photo.photo);
+ }
  if(book.url)$('detail').innerHTML=esc(book.level)+(book.date?' · Biên soạn theo ':' · Phỏng theo ')+'<a class="origin" target="_blank" rel="noopener noreferrer" href="'+esc(book.url)+'">'+esc(book.credit)+' ↗</a>'+(book.date?' · '+book.date.split('-').reverse().join('/'):'');
  $('copyChinese').hidden=!cn;
  $('language').textContent=cn?'Văn bản tiếng Trung':'Văn bản tiếng Việt';$('writing').textContent='Bản dịch tiếng '+(cn?'Việt':'Trung')+' · Đoạn '+pad(i+1);

@@ -26,12 +26,13 @@ function setupShelf(){
  const news=press(), noun=news?'bài báo':'truyện';
  shelfUI=filters[section];
  shelf.classList.toggle('press',news);
+ setupPaper(news);
  $('shelfLogo').hidden=news;
  $('pressLogo').hidden=$('sampleLake').hidden=!news;
  $('shelf-title').textContent=news?'Bài báo miễn phí':'Thư viện truyện';
  $('shelf-title').nextElementSibling.textContent=news?'Tin tiếng Trung theo trình độ HSK · Bản biên soạn để luyện dịch':'Truyện ngắn miễn phí từ nhiều nguồn';
  const search=$('searchStory');
- search.placeholder=news?'Tìm bài báo, chủ đề, nguồn tin…':'Tìm tên truyện, tác giả…';
+ search.placeholder=news?'Tìm bài báo…':'Tìm tên truyện, tác giả…';
  search.setAttribute('aria-label',search.placeholder);
  search.value=shelfUI.query;
  const genre=$('genres');
@@ -50,6 +51,7 @@ function switchPage(){
  const active=!!section;
  shelf.hidden=!active;
  document.body.classList.toggle('in-shelf',active);
+ document.body.classList.toggle('paper',press());
  ['','story','article'].forEach((k,i)=>navItems[i].classList.toggle('active',section===k));
  if(active){stop();setupShelf();renderShelf()}
  document.title=(active?$('shelf-title').textContent:'Phòng đọc & Dịch')+' · Chinese Novel Lab';
@@ -67,13 +69,19 @@ function preview(b){
  const source=b.url?'<a href="'+esc(b.url)+'" target="_blank" rel="noopener noreferrer" class="origin">'+(press()?'Báo gốc · ':'Bản gốc · ')+esc(b.credit)+' '+shelfIcons.ExternalLink+'</a>':esc(b.credit?'Truyện của 纸间':'Bài do bạn thêm');
  const sample=state.mode==='zh-vi'?b.chapters[0].zh:b.chapters[0].vi;
  dialog(b.title,'<div class="preview">'+(b.cover?'<img src="'+b.cover+'" alt="">':'')+'<strong>'+esc(b.han||'')+'</strong><p>'+esc(levelOf(b))+' · '+countHan(b)+' chữ · '+b.chapters.length+' đoạn · '+duration(b)+' phút</p><div>'+source+(b.date?' · '+dateLabel(b)+' · '+esc(b.genre):'')+'</div><h3>Đọc thử</h3><p class="snippet" lang="'+(state.mode==='zh-vi'?'zh-CN':'vi')+'">'+esc(Array.from(sample).slice(0,170).join(''))+(sample.length>170?'…':'')+'</p><div class="choices"><button class="orange" id="startReading">'+(hasDraft?'Đọc tiếp · Đoạn '+(i+1):'Đọc & Dịch')+icons.ArrowRight+'</button><button id="savePreview"></button></div></div>');
+ if(b.photo){
+  const img=$('panel').querySelector('img');
+  img.alt=b.photo.caption;
+  img.insertAdjacentHTML('afterend',photoCaption(b.photo));
+ }
+ $('modal').scrollTop=0;
  $('startReading').onclick=()=>selectBook(index);
  const name=()=>$('savePreview').innerHTML=icons.Bookmark+(isSaved(b)?'Đã lưu':press()?'Lưu bài':'Lưu truyện');
  name();$('savePreview').onclick=()=>{bookmark(b);name()};
 }
 function card(b){
  const box=document.createElement('div');box.className='shelf-card';
- const art=b.cover||(press()?'covers/news/books.webp':'covers/suzhou.webp');
+ const art=b.cover||'covers/suzhou.webp';
  box.innerHTML='<button class="story-open" title="'+esc(b.title)+'" aria-label="Đọc thử '+esc(b.title)+'"><img class="cover" src="'+art+'" alt=""><span class="description"><b>'+esc(b.title)+'</b><span lang="zh-CN">'+esc(b.han||b.chapters[0].zh.slice(0,16))+'</span><span class="byline"><span>'+(press()?icons.Newspaper:'<img src="covers/books.webp" alt="">')+esc(b.credit||'Của tôi')+'</span>'+(b.date?'<time datetime="'+b.date+'">'+dateLabel(b)+'</time>':'')+'<span>'+shelfIcons.Clock3+duration(b)+' phút</span><span class="grade">'+esc(levelOf(b))+'</span><span class="readArrow">'+icons.ArrowRight+'</span></span></span></button><button class="flag" aria-pressed="'+isSaved(b)+'" aria-label="'+(isSaved(b)?'Bỏ lưu ':'Lưu ')+esc(b.title)+'">'+(isSaved(b)?shelfIcons.BookmarkCheck:icons.Bookmark)+'</button>';
  box.querySelector('.story-open').onclick=()=>preview(b);
  box.querySelector('.flag').onclick=()=>bookmark(b);
@@ -82,13 +90,14 @@ function card(b){
 function renderShelf(){
  const {level,saved}=shelfUI,q=folded($('searchStory').value),genre=$('genres').value;
  const items=libraryBooks();
- const matches=items.filter(b=>(!saved||isSaved(b))&&(!level||(level===7?b.hsk>=7:b.hsk===level))&&(!genre||genre===(b.genre||'Cá nhân'))&&folded([b.title,b.han,b.author,b.credit,b.genre,b.credit==='新华网'?'Tân Hoa Xã Xinhua':b.credit==='杭州日报'?'Nhật báo Hàng Châu':''].join(' ')).includes(q));
+ const matches=items.filter(b=>(!saved||isSaved(b))&&(!level||(level===7?b.hsk>=7:b.hsk===level))&&(!genre||genre===(b.genre||'Cá nhân'))&&folded([b.title,b.han,b.author,b.credit,b.genre,press()?b.chapters.map(c=>c.zh+' '+c.vi).join(' '):'',b.credit==='新华网'?'Tân Hoa Xã Xinhua':b.credit==='杭州日报'?'Nhật báo Hàng Châu':''].join(' ')).includes(q));
  const sort={easy:(a,b)=>(a.hsk||10)-(b.hsk||10),short:(a,b)=>countHan(a)-countHan(b),long:(a,b)=>countHan(b)-countHan(a),name:(a,b)=>a.title.localeCompare(b.title,'vi')}[$('order').value];
  if(sort)matches.sort(sort);
  const pages=Math.max(1,Math.ceil(matches.length/6));
  const page=shelfUI.page=Math.min(pages,shelfUI.page);
  $('favorites').setAttribute('aria-pressed',saved);$('favorites').innerHTML=icons.Bookmark+' Đã lưu ('+items.filter(isSaved).length+')';
  $('levels').querySelectorAll('button').forEach((el,i)=>el.setAttribute('aria-pressed',level===i));
+ if(press()){renderPaper(matches);return}
  const grid=$('shelfGrid');grid.replaceChildren(...matches.slice((page-1)*6,page*6).map(card));
  if(!matches.length){
  const noun=press()?'bài báo':'truyện';
@@ -111,5 +120,6 @@ for(let i=0;i<=7;i++){
 }
 $('searchStory').oninput=$('genres').onchange=$('order').onchange=resetShelf;
 $('favorites').onclick=()=>{shelfUI.saved=!shelfUI.saved;resetShelf()};
+initPaper();
 window.addEventListener('hashchange',switchPage);
 switchPage();
